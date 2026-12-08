@@ -19,7 +19,7 @@ int without_sch(int argc, char *argv[]) {
     pi = sum * step;
     end_time = omp_get_wtime();
 
-    printf("Without Scheduling -> Value of Pi: %.15f | Time: %f seconds\n", pi, end_time - start_time);
+    printf("Without Scheduling: Value of Pi: %.15f | Time: %f seconds\n", pi, end_time - start_time);
     return 0;
 }
 
@@ -44,7 +44,7 @@ int Static_sch(int argc, char *argv[]) {
     pi = sum * step;
     end_time = omp_get_wtime();
 
-    printf("Static Scheduling  -> Value of Pi: %.15f | Time: %f seconds\n", pi, end_time - start_time);
+    printf("Static Scheduling: Value of Pi: %.15f | Time: %f seconds\n", pi, end_time - start_time);
     return 0;
 }
 
@@ -65,7 +65,7 @@ int Dynamic_sch(int argc, char *argv[]) {
     pi = sum * step;
     end_time = omp_get_wtime();
 
-    printf("Dynamic Scheduling -> Value of Pi: %.15f | Time: %f seconds\n", pi, end_time - start_time);
+    printf("Dynamic Scheduling:Value of Pi: %.15f | Time: %f seconds\n", pi, end_time - start_time);
     return 0;
 }
 
@@ -87,7 +87,17 @@ int Guided_sch(int argc, char *argv[]) {
     pi = sum * step;
     end_time = omp_get_wtime();
 
-    printf("Guided Scheduling  -> Value of Pi: %.15f | Time: %f seconds\n", pi, end_time - start_time);
+    printf("Guided Scheduling: Value of Pi: %.15f | Time: %f seconds\n", pi, end_time - start_time);
+    return 0;
+}
+int main(){
+
+    printf("Calculating Pi using different scheduling strategies:\n");
+    without_sch(0, NULL);
+    Static_sch(0, NULL);
+    Dynamic_sch(0, NULL);
+    Guided_sch(0, NULL);
+
     return 0;
 }
 
