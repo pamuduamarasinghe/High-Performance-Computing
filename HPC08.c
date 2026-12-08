@@ -68,3 +68,26 @@ int Dynamic_sch(int argc, char *argv[]) {
     printf("Dynamic Scheduling -> Value of Pi: %.15f | Time: %f seconds\n", pi, end_time - start_time);
     return 0;
 }
+
+
+int Guided_sch(int argc, char *argv[]) {
+    long num_steps = 100000000;
+    double step, pi = 0.0, sum = 0.0;
+    double start_time, end_time;
+
+    step = 1.0 / (double)num_steps;
+    start_time = omp_get_wtime();
+
+    #pragma omp parallel for schedule(guided, CHUNK_SIZE) reduction(+:sum)
+    for (long i = 0; i < num_steps; i++) {
+        double x = (i + 0.5) * step;
+        sum += 4.0 / (1.0 + x * x);
+    }
+
+    pi = sum * step;
+    end_time = omp_get_wtime();
+
+    printf("Guided Scheduling  -> Value of Pi: %.15f | Time: %f seconds\n", pi, end_time - start_time);
+    return 0;
+}
+
