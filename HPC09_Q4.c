@@ -86,7 +86,7 @@ float Trapaziodal(int argc, char *argv[])
     return total_int_trap;
 }
 
-int main(int argc, char *argv[])
+float simpsons(int argc, char *argv[])
 {
     int my_rank, comm_sz;
     int n = 1024;
@@ -177,4 +177,26 @@ int main(int argc, char *argv[])
     total_int_simpson = total_int;
 
     return total_int_simpson;
+}
+
+
+int main()
+{
+
+ printf("Calculation from Trapazodial rule\n");  
+ float trap = trapaziodal(0,NULL);
+
+printf("Calculation from Simpsons rule\n"); 
+ float simp = simpsons(0,NULL);
+
+ // analytical solution
+float analyt = 2.6666  // fx from 0 to 1
+
+// error
+
+printf("Error from Trapazodial rule: %.15f\n", fabs(analyt - trap));
+printf("Error from Simpsons rule: %.15f\n", fabs(analyt - simp));
+
+
+    return 0;
 }
